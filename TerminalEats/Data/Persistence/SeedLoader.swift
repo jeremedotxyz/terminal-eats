@@ -3,16 +3,20 @@ import SwiftData
 
 actor SeedLoader {
     static func loadIfNeeded(into modelContext: ModelContext) async throws {
+        try loadSync(into: modelContext)
+    }
+
+    static func loadSync(into modelContext: ModelContext) throws {
         let descriptor = FetchDescriptor<Restaurant>()
-        let count = try modelContext.fetchCount(descriptor)
+        let count = (try? modelContext.fetchCount(descriptor)) ?? 0
         guard count == 0 else { return }
 
         guard let url = Bundle.main.url(forResource: "seed_restaurants", withExtension: "json") else {
+            print("⚠️ seed_restaurants.json not found in bundle")
             return
         }
         let data = try Data(contentsOf: url)
-        let decoder = JSONDecoder()
-        let seeds = try decoder.decode([SeedRestaurant].self, from: data)
+        let seeds = try JSONDecoder().decode([SeedRestaurant].self, from: data)
 
         for seed in seeds {
             let r = Restaurant(
@@ -40,6 +44,7 @@ actor SeedLoader {
             modelContext.insert(r)
         }
         try modelContext.save()
+        print("✅ Seeded \(seeds.count) restaurants")
     }
 }
 

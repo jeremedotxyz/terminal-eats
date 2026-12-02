@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 struct RestaurantDetailView: View {
     @Environment(\.dismiss) private var dismiss
