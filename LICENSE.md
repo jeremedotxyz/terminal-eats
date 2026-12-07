@@ -1,6 +1,6 @@
-![Swift](https://skillicons.dev/icons?i=swift)
-
 MIT License
+
+![Swift](https://skillicons.dev/icons?i=swift)
 
 Copyright (c) 2026 Jereme Abernathy
 
