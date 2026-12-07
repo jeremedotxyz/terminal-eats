@@ -17,17 +17,18 @@ struct DiscoverView: View {
         if !searchText.isEmpty {
             list = list.filter {
                 $0.name.localizedCaseInsensitiveContains(searchText) ||
-                $0.cuisine.localizedCaseInsensitiveContains(searchText)
+                $0.cuisine.localizedCaseInsensitiveContains(searchText) ||
+                $0.cuisineTags.contains(where: { $0.localizedCaseInsensitiveContains(searchText) })
             }
         }
 
         for filter in activeFilters {
             switch filter {
-            case .openNow:      list = list.filter { $0.isOpenNow }
-            case .quickBite:    list = list.filter { $0.isQuickBite }
+            case .openNow:       list = list.filter { $0.isOpenNow }
+            case .quickBite:     list = list.filter { $0.isQuickBite }
             case .localFavorite: list = list.filter { $0.isLocalFavorite }
             case .celebrityChef: list = list.filter { $0.isCelebrityChef }
-            case .mobileOrder:  list = list.filter { $0.isMobileOrder }
+            case .mobileOrder:   list = list.filter { $0.isMobileOrder }
             }
         }
 
@@ -38,10 +39,8 @@ struct DiscoverView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    // Airport selector header
                     airportHeaderView
 
-                    // Filter chips
                     filterChipRow
                         .padding(.horizontal, Spacing.base)
                         .padding(.top, Spacing.md)
@@ -49,16 +48,18 @@ struct DiscoverView: View {
                     if filteredRestaurants.isEmpty {
                         emptyState
                     } else {
-                        // Featured pick
+                        // Featured pick — full-width hero card
                         if let top = filteredRestaurants.first, activeFilters.isEmpty, searchText.isEmpty {
                             featuredCard(top)
                                 .padding(.horizontal, Spacing.base)
                                 .padding(.top, Spacing.xl)
                         }
 
-                        // Restaurant list
+                        // Remaining list
                         LazyVStack(spacing: Spacing.md) {
-                            ForEach(filteredRestaurants.dropFirst(activeFilters.isEmpty && searchText.isEmpty ? 1 : 0)) { restaurant in
+                            ForEach(activeFilters.isEmpty && searchText.isEmpty
+                                    ? Array(filteredRestaurants.dropFirst())
+                                    : filteredRestaurants) { restaurant in
                                 RestaurantCard(restaurant: restaurant)
                                     .onTapGesture { selectedRestaurant = restaurant }
                             }
@@ -88,7 +89,7 @@ struct DiscoverView: View {
         }
     }
 
-    // MARK: - Subviews
+    // MARK: - Airport header
 
     private var airportHeaderView: some View {
         Button(action: { showAirportPicker = true }) {
@@ -104,15 +105,24 @@ struct DiscoverView: View {
                     }
                 }
                 Spacer()
-                Image(systemName: "chevron.down.circle.fill")
-                    .font(.system(size: 24))
-                    .foregroundStyle(Color.teAccent)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Image(systemName: "chevron.down.circle.fill")
+                        .font(.system(size: 24))
+                        .foregroundStyle(Color.teAccent)
+                    if !filteredRestaurants.isEmpty {
+                        Text("\(filteredRestaurants.count) spots")
+                            .font(.teCaption)
+                            .foregroundStyle(Color.teSecondary)
+                    }
+                }
             }
             .padding(Spacing.base)
             .background(Color.teSurface)
         }
         .buttonStyle(.plain)
     }
+
+    // MARK: - Filter chips
 
     private var filterChipRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -127,26 +137,28 @@ struct DiscoverView: View {
                     }
                 }
             }
+            .padding(.horizontal, 2)
         }
     }
+
+    // MARK: - Featured card
 
     private func featuredCard(_ restaurant: Restaurant) -> some View {
         Button(action: { selectedRestaurant = restaurant }) {
             VStack(alignment: .leading, spacing: 0) {
-                // Hero image placeholder
                 ZStack(alignment: .bottomLeading) {
-                    Rectangle()
-                        .fill(Color.teSurface)
-                        .frame(height: 200)
-                        .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
-                    
+                    // Cuisine color hero tile
+                    CuisineHeroTile(cuisine: restaurant.cuisine, height: 220)
+
+                    // Gradient overlay
                     LinearGradient(
-                        colors: [.clear, .black.opacity(0.7)],
-                        startPoint: .top, endPoint: .bottom
+                        colors: [.clear, .black.opacity(0.75)],
+                        startPoint: .center, endPoint: .bottom
                     )
                     .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
 
-                    VStack(alignment: .leading, spacing: 4) {
+                    // Text overlay
+                    VStack(alignment: .leading, spacing: 6) {
                         Label("Editor's Pick", systemImage: "star.fill")
                             .font(.teCaption)
                             .foregroundStyle(.white)
@@ -159,51 +171,58 @@ struct DiscoverView: View {
                             .font(.teTitle)
                             .foregroundStyle(.white)
 
-                        Text(restaurant.terminal)
+                        Text("\(restaurant.terminal) · \(restaurant.cuisine)")
                             .font(.teCallout)
-                            .foregroundStyle(.white.opacity(0.8))
+                            .foregroundStyle(.white.opacity(0.85))
                     }
                     .padding(Spacing.base)
                 }
+                .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
 
-                HStack {
-                    StarRating(rating: restaurant.rating)
-                    Text("(\(restaurant.reviewCount.formatted()))")
-                        .font(.teCaption)
-                        .foregroundStyle(Color.teSecondary)
-                    Spacer()
-                    Text(restaurant.priceRange.symbol)
-                        .font(.teCaption)
-                        .foregroundStyle(Color.teSecondary)
-                    if let mins = restaurant.walkMinutesFromSecurity {
-                        Label("\(mins) min", systemImage: "figure.walk")
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    HStack {
+                        StarRating(rating: restaurant.rating)
+                        Text(String(format: "%.1f", restaurant.rating))
                             .font(.teCaption)
                             .foregroundStyle(Color.teSecondary)
+                        Text("(\(restaurant.reviewCount.formatted()))")
+                            .font(.teCaption)
+                            .foregroundStyle(Color.teTertiary)
+                        Spacer()
+                        Text(restaurant.priceRange.symbol)
+                            .font(.teCaption)
+                            .foregroundStyle(Color.teSecondary)
+                        if let mins = restaurant.walkMinutesFromSecurity {
+                            Label("\(mins) min", systemImage: "figure.walk")
+                                .font(.teCaption)
+                                .foregroundStyle(Color.teSecondary)
+                        }
                     }
-                }
-                .padding(.top, Spacing.sm)
+                    .padding(.top, Spacing.sm)
 
-                if let note = restaurant.editorialNote {
-                    Text(note)
-                        .font(.teCallout)
-                        .foregroundStyle(Color.teSecondary)
-                        .lineLimit(2)
-                        .padding(.top, 4)
+                    if let note = restaurant.editorialNote {
+                        Text(note)
+                            .font(.teCallout)
+                            .foregroundStyle(Color.teSecondary)
+                            .lineLimit(2)
+                    }
                 }
             }
         }
         .buttonStyle(.plain)
     }
 
+    // MARK: - Empty state
+
     private var emptyState: some View {
         VStack(spacing: Spacing.md) {
             Image(systemName: "fork.knife.circle")
-                .font(.system(size: 48))
+                .font(.system(size: 56))
                 .foregroundStyle(Color.teTertiary)
             Text("No results")
                 .font(.teTitle2)
                 .foregroundStyle(Color.tePrimary)
-            Text("Try adjusting your filters or search.")
+            Text("Try a different airport or adjust filters.")
                 .font(.teBody)
                 .foregroundStyle(Color.teSecondary)
         }

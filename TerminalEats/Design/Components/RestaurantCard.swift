@@ -5,18 +5,11 @@ struct RestaurantCard: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.md) {
-            // Thumbnail
-            ZStack {
-                RoundedRectangle(cornerRadius: Radius.md)
-                    .fill(Color.teSurface)
-                    .frame(width: 80, height: 80)
-                Image(systemName: cuisineIcon)
-                    .font(.system(size: 28))
-                    .foregroundStyle(Color.teAccent.opacity(0.7))
-            }
+            // Cuisine thumbnail — no missing asset issues
+            CuisineThumbnail(cuisine: restaurant.cuisine, size: 84)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                // Name row
+                // Name + price
                 HStack(alignment: .firstTextBaseline) {
                     Text(restaurant.name)
                         .font(.teHeadline)
@@ -28,7 +21,7 @@ struct RestaurantCard: View {
                         .foregroundStyle(Color.teSecondary)
                 }
 
-                // Terminal + gate
+                // Terminal
                 HStack(spacing: 4) {
                     Image(systemName: "mappin.circle.fill")
                         .font(.caption2)
@@ -39,7 +32,7 @@ struct RestaurantCard: View {
                         .lineLimit(1)
                 }
 
-                // Rating row
+                // Rating + open status
                 HStack(spacing: Spacing.xs) {
                     StarRating(rating: restaurant.rating)
                     Text(String(format: "%.1f", restaurant.rating))
@@ -47,6 +40,14 @@ struct RestaurantCard: View {
                         .foregroundStyle(Color.teSecondary)
                     Spacer()
                     openStatusBadge
+                }
+
+                // Editorial note preview
+                if let note = restaurant.editorialNote {
+                    Text(note)
+                        .font(.teCaption)
+                        .foregroundStyle(Color.teTertiary)
+                        .lineLimit(2)
                 }
 
                 // Tag chips
@@ -65,7 +66,7 @@ struct RestaurantCard: View {
                             MiniTag(text: "Mobile Order", color: .blue)
                         }
                         if let mins = restaurant.walkMinutesFromSecurity {
-                            MiniTag(text: "\(mins) min walk", color: Color.teSecondary.opacity(0.3))
+                            MiniTag(text: "\(mins) min walk", color: Color.teSecondary.opacity(0.6))
                         }
                     }
                 }
@@ -85,19 +86,6 @@ struct RestaurantCard: View {
                 .font(.teCaption)
                 .foregroundStyle(restaurant.isOpenNow ? Color.teAccentGreen : Color.teAccentRed)
         }
-    }
-
-    private var cuisineIcon: String {
-        let cuisine = restaurant.cuisine.lowercased()
-        if cuisine.contains("bbq") || cuisine.contains("barbecue") { return "flame.fill" }
-        if cuisine.contains("pizza") { return "circle.grid.3x3.fill" }
-        if cuisine.contains("seafood") || cuisine.contains("fish") { return "fish.fill" }
-        if cuisine.contains("coffee") || cuisine.contains("café") { return "cup.and.saucer.fill" }
-        if cuisine.contains("burger") { return "circle.fill" }
-        if cuisine.contains("sushi") || cuisine.contains("japanese") { return "leaf.fill" }
-        if cuisine.contains("mexican") || cuisine.contains("cuban") { return "sun.max.fill" }
-        if cuisine.contains("indian") { return "sparkles" }
-        return "fork.knife"
     }
 }
 

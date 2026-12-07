@@ -150,6 +150,29 @@ extension Airport {
                 ],
                 hasConnectedTerminals: true,
                 resecurityNote: nil),
+
+        Airport(code: "ONT", name: "Ontario International Airport", city: "Ontario", state: "CA",
+                latitude: 34.0561, longitude: -117.6011,
+                terminals: [
+                    TerminalInfo(name: "Terminal 2", shortName: "T2", airlines: ["Alaska", "Avianca", "China Airlines", "Delta", "Frontier", "JetBlue", "United", "Volaris"]),
+                    TerminalInfo(name: "Terminal 4", shortName: "T4", airlines: ["American", "Southwest", "STARLUX"]),
+                ],
+                hasConnectedTerminals: false,
+                resecurityNote: "ONT terminals are NOT connected airside. You must exit security and re-enter to change terminals."),
+
+        Airport(code: "PDX", name: "Portland International Airport", city: "Portland", state: "OR",
+                latitude: 45.5898, longitude: -122.5951,
+                terminals: [
+                    TerminalInfo(name: "Main Terminal", shortName: "MAIN", airlines: ["All"]),
+                    TerminalInfo(name: "Concourse B", shortName: "B", airlines: ["Alaska"]),
+                    TerminalInfo(name: "Concourse C", shortName: "C", airlines: ["Alaska", "American", "Hawaiian", "JetBlue"]),
+                    TerminalInfo(name: "Concourse D", shortName: "D", airlines: ["Delta", "International"]),
+                    TerminalInfo(name: "Concourse E", shortName: "E", airlines: ["Southwest", "United"]),
+                    TerminalInfo(name: "North Concession Hall", shortName: "NORTH", airlines: ["Dining"]),
+                    TerminalInfo(name: "South Concession Hall", shortName: "SOUTH", airlines: ["Dining"]),
+                ],
+                hasConnectedTerminals: true,
+                resecurityNote: nil),
     ]
 
     static func find(_ code: String) -> Airport? {

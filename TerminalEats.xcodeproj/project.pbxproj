@@ -24,6 +24,7 @@
 		A100000F /* MyFlightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000F /* MyFlightView.swift */; };
 		A1000010 /* seed_restaurants.json in Resources */ = {isa = PBXBuildFile; fileRef = B1000010 /* seed_restaurants.json */; };
 		A1000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1000011 /* Assets.xcassets */; };
+		A1000012 /* CuisineHeroTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000012 /* CuisineHeroTile.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -44,6 +45,7 @@
 		B100000F /* MyFlightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyFlightView.swift; sourceTree = "<group>"; };
 		B1000010 /* seed_restaurants.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_restaurants.json; sourceTree = "<group>"; };
 		B1000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1000012 /* CuisineHeroTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuisineHeroTile.swift; sourceTree = "<group>"; };
 		C1000001 /* TerminalEats.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TerminalEats.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -187,6 +189,7 @@
 			isa = PBXGroup;
 			children = (
 				B1000006 /* RestaurantCard.swift */,
+				B1000012 /* CuisineHeroTile.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -295,6 +298,7 @@
 				A100000D /* RestaurantDetailView.swift in Sources */,
 				A100000E /* FavoritesView.swift in Sources */,
 				A100000F /* MyFlightView.swift in Sources */,
+				A1000012 /* CuisineHeroTile.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -424,7 +428,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = Accent;
 				BUNDLE_LOADER = "";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -454,7 +458,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = Accent;
 				BUNDLE_LOADER = "";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;

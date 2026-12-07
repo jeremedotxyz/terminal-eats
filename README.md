@@ -22,7 +22,7 @@ Because airport food should not be a punishment.
 
 Terminal Eats surfaces the best food in US domestic airports — curated editorial picks, not an aggregated pile of mediocre chain listings. It knows your terminal, estimates your walk time, and filters by your layover window so you're not Googling "good food ORD" with 45 minutes to spare.
 
-The app covers **10 major domestic airports** at launch with editorial-quality picks — local institutions, celebrity chef spots, and hidden gems — not the same Chili's you can find at every gate.
+The app covers **12 major domestic airports** at launch with editorial-quality picks — local institutions, celebrity chef spots, and hidden gems — not the same Chili's you can find at every gate.
 
 ---
 
@@ -40,6 +40,8 @@ The app covers **10 major domestic airports** at launch with editorial-quality p
 | MIA | Miami | Café Versailles Cuban coffee + pastelitos |
 | BOS | Boston | Legal Sea Foods chowder and lobster |
 | DFW | Dallas | The Salt Lick BBQ |
+| ONT | Ontario | Brewery X, Topgolf Swing Suite |
+| PDX | Portland | Screen Door, Blue Star Donuts, Stumptown Coffee |
 
 ---
 
@@ -73,7 +75,7 @@ TerminalEats/
 │   ├── Network/           Google Places, Yelp (future enrichment)
 │   └── Persistence/       SwiftData container + JSON seed loader
 └── Design/
-    ├── Components/        RestaurantCard, FilterChip, StarRating, MiniTag
+    ├── Components/        RestaurantCard, CuisineHeroTile, FilterChip, StarRating, MiniTag
     └── Tokens/            Colors, Typography, Spacing, Radius
 ```
 
@@ -82,7 +84,7 @@ TerminalEats/
 - `SwiftData` for persistence — `@Model`, `@Query`, iCloud sync built-in
 - `NavigationStack` + `NavigationPath` — deep-link to any restaurant via URL
 - `MapKit` native Map struct (iOS 17+) — free, private, no Google SDK
-- Bundled JSON seed — zero API calls on first launch; 15 airports × ~20 spots
+- Bundled JSON seed — zero API calls on first launch; 12 airports × ~20 spots (236 restaurants)
 
 ---
 
