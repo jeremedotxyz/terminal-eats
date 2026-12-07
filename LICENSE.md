@@ -1,12 +1,4 @@
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=swift" width="96" height="96" alt="Swift" />
-</p>
-
-<h1 align="center">license</h1>
-
-<p align="center"><em>tl;dr — do what you want with it. don't sue me. keep this file attached.</em></p>
-
----
+![Swift](https://skillicons.dev/icons?i=swift)
 
 MIT License
 
