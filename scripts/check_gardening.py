@@ -392,6 +392,28 @@ def markdown_link_errors(path: Path, text: str) -> list[str]:
     return errors
 
 
+def colorset_findings(contents: dict[str, str], referenced: set[str]) -> list[str]:
+    errors = []
+    normalized = {name: re.sub(r"\s+", "", payload) for name, payload in contents.items()}
+    for name in normalized:
+        if name not in referenced:
+            errors.append(
+                f"Assets.xcassets/{name}.colorset: colorset `{name}` is not referenced by Color(\"{name}\") "
+                "or ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME. "
+                "Delete it. Do not keep a second copy of Accent (the app accent is the Accent colorset)."
+            )
+    seen: dict[str, str] = {}
+    for name, payload in normalized.items():
+        if payload in seen:
+            errors.append(
+                f"Assets.xcassets/{name}.colorset: identical contents to {seen[payload]}.colorset. "
+                "Delete the unreferenced copy instead of keeping two names for one color."
+            )
+        else:
+            seen[payload] = name
+    return errors
+
+
 def colorset_errors(catalog: Path) -> list[str]:
     if not catalog.exists():
         return []
@@ -403,29 +425,11 @@ def colorset_errors(catalog: Path) -> list[str]:
         referenced.update(
             re.findall(r"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = ([A-Za-z0-9_]+);", pbx.read_text())
         )
-
-    errors = []
-    contents: dict[str, str] = {}
-    for folder in sorted(catalog.glob("*.colorset")):
-        name = folder.name.removesuffix(".colorset")
-        payload = (folder / "Contents.json").read_text()
-        contents[name] = re.sub(r"\s+", "", payload)
-        if name not in referenced:
-            errors.append(
-                f"{folder.relative_to(ROOT)}: colorset `{name}` is not referenced by Color(\"{name}\") "
-                "or ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME. "
-                "Delete it. Do not keep a second copy of Accent (the app accent is the Accent colorset)."
-            )
-    seen: dict[str, str] = {}
-    for name, payload in contents.items():
-        if payload in seen:
-            errors.append(
-                f"Assets.xcassets/{name}.colorset: identical contents to {seen[payload]}.colorset. "
-                "Delete the unreferenced copy instead of keeping two names for one color."
-            )
-        else:
-            seen[payload] = name
-    return errors
+    contents = {
+        folder.name.removesuffix(".colorset"): (folder / "Contents.json").read_text()
+        for folder in sorted(catalog.glob("*.colorset"))
+    }
+    return colorset_findings(contents, referenced)
 
 
 def hours_errors(restaurant_id: str, hours: list[dict]) -> list[str]:
@@ -589,6 +593,22 @@ actor SeedLoader {
         markdown_link_errors(link_root, "See [CONTRIBUTING.md](CONTRIBUTING.md).\n"),
         "CONTRIBUTING.md",
     )
+    # Accent.colorset and AccentColor.colorset were byte-identical, and only Accent is referenced.
+    accent_json = (
+        '{ "colors" : [ { "color" : { "color-space" : "srgb", "components" : '
+        '{ "alpha" : "1.000", "blue" : "0.196", "green" : "0.706", "red" : "1.000" } } } ] }'
+    )
+    expect_fail(
+        "duplicate AccentColor",
+        colorset_findings({"Accent": accent_json, "AccentColor": accent_json}, {"Accent"}),
+        "AccentColor",
+    )
+    expect_fail(
+        "identical accent contents",
+        colorset_findings({"Accent": accent_json, "AccentColor": accent_json}, {"Accent"}),
+        "identical contents",
+    )
+    expect_pass("referenced accent only", colorset_findings({"Accent": accent_json}, {"Accent"}))
 
     closed_sunday = [
         {"dayIndex": day, "openHour": 0, "openMinute": 0, "closeHour": 0, "closeMinute": 0}
@@ -613,7 +633,7 @@ actor SeedLoader {
         "self-test passed: historical xcuserdata, .DS_Store, DerivedData, "
         "the day-name array, dayIndex: Int, closing-soon, the static SeedLoader actor, "
         "the loadIfNeeded forwarder, try? fetchCount, the broken CONTRIBUTING.md link, "
-        "and noon-to-noon hours are all still rejected."
+        "the duplicate AccentColor colorset, and noon-to-noon hours are all still rejected."
     )
     return 0
 
