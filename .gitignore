@@ -1,1 +1,34 @@
+# Scratch space for seed curation. Not part of the app.
 seed-work/
+
+# macOS Finder metadata.
+.DS_Store
+
+# Xcode writes these per user. UserInterfaceState.xcuserstate and
+# xcschememanagement.plist were committed once; scripts/check_gardening.py
+# fails if any of them are tracked again.
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+timeline.xctimeline
+playground.xcworkspace
+xcdebugger/
+
+# Swift Package Manager build output.
+.build/
+.swiftpm/
+
+# Bytecode from scripts/check_gardening.py.
+__pycache__/
+*.pyc

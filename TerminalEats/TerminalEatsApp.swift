@@ -12,7 +12,6 @@ struct TerminalEatsApp: App {
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
         }
-        // Load seed data synchronously on first launch
         let context = container.mainContext
         try? SeedLoader.loadSync(into: context)
     }

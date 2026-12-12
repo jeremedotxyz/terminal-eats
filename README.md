@@ -71,8 +71,7 @@ TerminalEats/
 │   ├── Favorites/         SwiftData @Query filtered to isFavorite
 │   └── MyFlight/          Layover timer → reachability filter
 ├── Domain/
-│   ├── Models/            Restaurant (SwiftData @Model), Airport, DayHours
-│   └── Services/          SeedLoader actor
+│   └── Models/            Restaurant (SwiftData @Model), Airport, Weekday, DayHours
 ├── Data/
 │   ├── Network/           Google Places, Yelp (future enrichment)
 │   └── Persistence/       SwiftData container + JSON seed loader
@@ -129,9 +128,7 @@ No single open API covers airport-specific, terminal-aware restaurant listings. 
 
 ## Contributing
 
-Adding a restaurant or airport? See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-The editorial bar is intentional — only spots worth going out of your way for. No chain submissions unless the airport location is genuinely exceptional.
+Adding a restaurant or airport? The editorial bar is intentional — only spots worth going out of your way for. No chain submissions unless the airport location is genuinely exceptional.
 
 ---
 

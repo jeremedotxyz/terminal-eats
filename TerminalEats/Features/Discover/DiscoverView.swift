@@ -5,7 +5,7 @@ struct DiscoverView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var restaurants: [Restaurant]
 
-    @State private var selectedAirport: Airport? = Airport.all.first(where: { $0.code == "ATL" })
+    @State private var selectedAirport: Airport? = Airport.launch
     @State private var searchText = ""
     @State private var activeFilters: Set<FilterTag> = []
     @State private var selectedRestaurant: Restaurant? = nil
@@ -48,14 +48,12 @@ struct DiscoverView: View {
                     if filteredRestaurants.isEmpty {
                         emptyState
                     } else {
-                        // Featured pick — full-width hero card
                         if let top = filteredRestaurants.first, activeFilters.isEmpty, searchText.isEmpty {
                             featuredCard(top)
                                 .padding(.horizontal, Spacing.base)
                                 .padding(.top, Spacing.xl)
                         }
 
-                        // Remaining list
                         LazyVStack(spacing: Spacing.md) {
                             ForEach(activeFilters.isEmpty && searchText.isEmpty
                                     ? Array(filteredRestaurants.dropFirst())
@@ -147,17 +145,14 @@ struct DiscoverView: View {
         Button(action: { selectedRestaurant = restaurant }) {
             VStack(alignment: .leading, spacing: 0) {
                 ZStack(alignment: .bottomLeading) {
-                    // Cuisine color hero tile
                     CuisineHeroTile(cuisine: restaurant.cuisine, height: 220)
 
-                    // Gradient overlay
                     LinearGradient(
                         colors: [.clear, .black.opacity(0.75)],
                         startPoint: .center, endPoint: .bottom
                     )
                     .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
 
-                    // Text overlay
                     VStack(alignment: .leading, spacing: 6) {
                         Label("Editor's Pick", systemImage: "star.fill")
                             .font(.teCaption)

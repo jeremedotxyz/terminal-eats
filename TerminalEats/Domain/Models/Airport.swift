@@ -175,6 +175,9 @@ extension Airport {
                 resecurityNote: nil),
     ]
 
+    /// Airport selected when Discover, Map, and My Flight first appear.
+    static var launch: Airport? { find("ATL") }
+
     static func find(_ code: String) -> Airport? {
         all.first { $0.code == code }
     }

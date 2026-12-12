@@ -5,11 +5,10 @@ struct RestaurantCard: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.md) {
-            // Cuisine thumbnail — no missing asset issues
+            // Drawn tile: the seed has no photo assets to load.
             CuisineThumbnail(cuisine: restaurant.cuisine, size: 84)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                // Name + price
                 HStack(alignment: .firstTextBaseline) {
                     Text(restaurant.name)
                         .font(.teHeadline)
@@ -21,7 +20,6 @@ struct RestaurantCard: View {
                         .foregroundStyle(Color.teSecondary)
                 }
 
-                // Terminal
                 HStack(spacing: 4) {
                     Image(systemName: "mappin.circle.fill")
                         .font(.caption2)
@@ -32,7 +30,6 @@ struct RestaurantCard: View {
                         .lineLimit(1)
                 }
 
-                // Rating + open status
                 HStack(spacing: Spacing.xs) {
                     StarRating(rating: restaurant.rating)
                     Text(String(format: "%.1f", restaurant.rating))
@@ -42,7 +39,6 @@ struct RestaurantCard: View {
                     openStatusBadge
                 }
 
-                // Editorial note preview
                 if let note = restaurant.editorialNote {
                     Text(note)
                         .font(.teCaption)
@@ -50,7 +46,6 @@ struct RestaurantCard: View {
                         .lineLimit(2)
                 }
 
-                // Tag chips
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 4) {
                         if restaurant.isLocalFavorite {

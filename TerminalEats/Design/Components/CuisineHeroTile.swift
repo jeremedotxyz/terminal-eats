@@ -11,14 +11,12 @@ struct CuisineHeroTile: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                // Base gradient
                 LinearGradient(
                     colors: [palette.top, palette.bottom],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
 
-                // Decorative circles
                 Circle()
                     .fill(palette.accent.opacity(0.18))
                     .frame(width: geo.size.width * 0.6)
@@ -29,13 +27,11 @@ struct CuisineHeroTile: View {
                     .frame(width: geo.size.width * 0.4)
                     .offset(x: -geo.size.width * 0.2, y: geo.size.height * 0.3)
 
-                // Large SF Symbol
                 Image(systemName: palette.icon)
                     .font(.system(size: min(geo.size.height * 0.55, 90), weight: .light))
                     .foregroundStyle(palette.accent.opacity(0.22))
                     .offset(x: geo.size.width * 0.22, y: 0)
 
-                // Smaller repeated symbol
                 Image(systemName: palette.icon)
                     .font(.system(size: 28, weight: .light))
                     .foregroundStyle(palette.accent.opacity(0.14))
@@ -165,7 +161,6 @@ struct CuisinePalette {
                                   bottom: Color(red: 0.04, green: 0.14, blue: 0.07),
                                   accent: .mint, icon: "leaf.fill")
         }
-        // Default
         return CuisinePalette(top: Color(red: 0.14, green: 0.14, blue: 0.18),
                               bottom: Color(red: 0.08, green: 0.08, blue: 0.10),
                               accent: .white, icon: "fork.knife")

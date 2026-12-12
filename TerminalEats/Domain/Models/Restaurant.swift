@@ -85,10 +85,10 @@ final class Restaurant {
     }
 
     var isOpenNow: Bool {
-        let calendar = Calendar.current
         let now = Date()
-        let weekday = calendar.component(.weekday, from: now) - 1 // 0=Sun
-        guard let todayHours = openingHours.first(where: { $0.dayIndex == weekday }) else { return true }
+        // An unlisted weekday stays open so incomplete hours do not hide the spot.
+        guard let weekday = Weekday.current(from: now),
+              let todayHours = openingHours.first(where: { $0.dayIndex == weekday }) else { return true }
         return todayHours.isOpen(at: now)
     }
 }
@@ -112,19 +112,52 @@ enum PriceRange: Int, Codable, CaseIterable {
     }
 }
 
+enum Weekday: Int, Codable, CaseIterable, Hashable {
+    case sunday = 0
+    case monday
+    case tuesday
+    case wednesday
+    case thursday
+    case friday
+    case saturday
+
+    var shortName: String {
+        switch self {
+        case .sunday: return "Sun"
+        case .monday: return "Mon"
+        case .tuesday: return "Tue"
+        case .wednesday: return "Wed"
+        case .thursday: return "Thu"
+        case .friday: return "Fri"
+        case .saturday: return "Sat"
+        }
+    }
+
+    /// Calendar.weekday is 1...7 with Sunday first, so raw values are that index minus 1.
+    /// Returns nil when the calendar's weekday falls outside Sunday...Saturday.
+    static func current(from date: Date = Date(), calendar: Calendar = .current) -> Weekday? {
+        Weekday(rawValue: calendar.component(.weekday, from: date) - 1)
+    }
+}
+
 struct DayHours: Codable {
-    var dayIndex: Int   // 0 = Sunday
-    var openHour: Int   // 24-hour
+    var dayIndex: Weekday
+    var openHour: Int
     var openMinute: Int
     var closeHour: Int
     var closeMinute: Int
 
+    var isClosedAllDay: Bool {
+        openHour == 0 && openMinute == 0 && closeHour == 0 && closeMinute == 0
+    }
+
     func isOpen(at date: Date) -> Bool {
+        if isClosedAllDay { return false }
         let calendar = Calendar.current
-        let hour   = calendar.component(.hour, from: date)
+        let hour = calendar.component(.hour, from: date)
         let minute = calendar.component(.minute, from: date)
-        let nowMinutes   = hour * 60 + minute
-        let openMinutes  = openHour * 60 + openMinute
+        let nowMinutes = hour * 60 + minute
+        let openMinutes = openHour * 60 + openMinute
         let closeMinutes = closeHour * 60 + closeMinute
         return nowMinutes >= openMinutes && nowMinutes < closeMinutes
     }
