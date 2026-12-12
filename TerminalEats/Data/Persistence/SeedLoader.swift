@@ -1,14 +1,10 @@
 import Foundation
 import SwiftData
 
-actor SeedLoader {
-    static func loadIfNeeded(into modelContext: ModelContext) async throws {
-        try loadSync(into: modelContext)
-    }
-
+enum SeedLoader {
     static func loadSync(into modelContext: ModelContext) throws {
-        let descriptor = FetchDescriptor<Restaurant>()
-        let count = (try? modelContext.fetchCount(descriptor)) ?? 0
+        let count = try modelContext.fetchCount(FetchDescriptor<Restaurant>())
+        // A non-empty store means the seed already ran. Do not insert again.
         guard count == 0 else { return }
 
         guard let url = Bundle.main.url(forResource: "seed_restaurants", withExtension: "json") else {

@@ -7,7 +7,7 @@ struct MyFlightView: View {
     @State private var flightNumber = ""
     @State private var departingGate = ""
     @State private var layoverMinutes = 90
-    @State private var selectedAirport: Airport? = Airport.all.first(where: { $0.code == "ATL" })
+    @State private var selectedAirport: Airport? = Airport.launch
     @State private var showAirportPicker = false
     @State private var selectedRestaurant: Restaurant? = nil
     @State private var showResults = false
@@ -25,7 +25,6 @@ struct MyFlightView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
-                    // Flight context card
                     flightInputCard
 
                     if showResults {

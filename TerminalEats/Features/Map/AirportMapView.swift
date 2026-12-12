@@ -4,7 +4,7 @@ import SwiftData
 
 struct AirportMapView: View {
     @Query private var restaurants: [Restaurant]
-    @State private var selectedAirport: Airport? = Airport.all.first(where: { $0.code == "ATL" })
+    @State private var selectedAirport: Airport? = Airport.launch
     @State private var selectedRestaurant: Restaurant? = nil
     @State private var cameraPosition: MapCameraPosition = .automatic
 
@@ -26,7 +26,6 @@ struct AirportMapView: View {
                 .mapStyle(.standard(elevation: .realistic))
                 .ignoresSafeArea(edges: .top)
 
-                // Bottom sheet for selected restaurant
                 if let r = selectedRestaurant {
                     RestaurantMapCard(restaurant: r) {
                         selectedRestaurant = nil

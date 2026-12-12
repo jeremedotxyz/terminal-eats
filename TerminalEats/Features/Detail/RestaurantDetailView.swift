@@ -10,27 +10,22 @@ struct RestaurantDetailView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    // Hero
                     heroSection
 
-                    // Core info
                     infoSection
                         .padding(.horizontal, Spacing.base)
                         .padding(.top, Spacing.xl)
 
-                    // Editorial note
                     if let note = restaurant.editorialNote {
                         editorialSection(note)
                             .padding(.horizontal, Spacing.base)
                             .padding(.top, Spacing.xl)
                     }
 
-                    // Tags
                     tagSection
                         .padding(.horizontal, Spacing.base)
                         .padding(.top, Spacing.xl)
 
-                    // Hours
                     hoursSection
                         .padding(.horizontal, Spacing.base)
                         .padding(.top, Spacing.xl)
@@ -164,7 +159,7 @@ struct RestaurantDetailView: View {
             } else {
                 ForEach(restaurant.openingHours, id: \.dayIndex) { hours in
                     HStack {
-                        Text(dayName(hours.dayIndex))
+                        Text(hours.dayIndex.shortName)
                             .font(.teBody)
                             .foregroundStyle(Color.tePrimary)
                             .frame(width: 90, alignment: .leading)
@@ -202,10 +197,6 @@ struct RestaurantDetailView: View {
     private func toggleFavorite() {
         restaurant.isFavorite.toggle()
         try? modelContext.save()
-    }
-
-    private func dayName(_ index: Int) -> String {
-        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][safe: index] ?? "—"
     }
 }
 
@@ -273,13 +264,5 @@ struct FlowLayout: Layout {
             }
             bounds = CGSize(width: maxWidth, height: y + rowHeight)
         }
-    }
-}
-
-// MARK: - Array safe subscript
-
-extension Array {
-    subscript(safe index: Int) -> Element? {
-        indices.contains(index) ? self[index] : nil
     }
 }
